@@ -1,0 +1,75 @@
+/* ============================================================
+ * 案件审讯室 · 布局层:顶栏、导航、视图容器、响应式
+ * ============================================================ */
+#topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 22px 10px;
+  background: rgba(252, 247, 236, .92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+#topbar .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; cursor: pointer; }
+#topbar .brand .icon { color: var(--royal); width: 19px; height: 19px; align-self: center; }
+
+#main-nav { display: flex; gap: 4px; margin-left: auto; }
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--ink-dim);
+  cursor: pointer;
+  font-size: 11px;
+  background: none;
+  border: none;
+  font-family: var(--font-zh-body);
+  transition: all .18s;
+}
+.nav-item .icon { width: 19px; height: 19px; }
+.nav-item:hover { color: var(--royal-bright); background: var(--royal-faint); }
+.nav-item.active { color: var(--royal-bright); background: var(--royal-faint); box-shadow: inset 0 -2px 0 var(--royal); }
+
+#main { max-width: 880px; margin: 0 auto; padding: 24px 18px 90px; }
+
+/* ---------- 视图切换 ---------- */
+.view { display: none; animation: viewIn .28s ease; }
+.view.active { display: block; }
+
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 会话模式:隐藏导航、聚焦学习 ---------- */
+body.in-session #topbar { display: none; }
+body.in-session #main { max-width: 760px; padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 720px) {
+  /* backdrop-filter 会让 #topbar 成为 position:fixed 子元素的包含块,导致底部导航被锁在顶栏里 */
+  #topbar { padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px; gap: 10px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .logo-sub { display: none; }
+  #main { padding: 16px 12px 84px; }
+
+  #main-nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    margin: 0;
+    justify-content: space-around;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(252, 247, 236, .97);
+    border-top: 1px solid var(--gold-dim);
+  }
+  .nav-item { padding: 4px 8px; font-size: 10px; }
+  .nav-item.active { box-shadow: inset 0 2px 0 var(--royal); }
+}

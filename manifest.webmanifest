@@ -1,0 +1,17 @@
+{
+  "name": "案件审讯室 · 第一视角背单词",
+  "short_name": "案件审讯室",
+  "description": "第一视角英文口供,用目标词洗清嫌疑。6 起原创案件、96 个单词。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#efe3cc",
+  "theme_color": "#5d1f31",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,0 +1,163 @@
+/* ============================================================
+ * 案件审讯室 · 主题层:配色、字体、羊皮纸背景、宫殿拱廊装饰
+ * 风格:古典书房 — 羊皮纸底、绛红标题、烫金边框
+ * ============================================================ */
+:root {
+  --bg-0: #efe3cc;
+  --bg-1: #fcf7ec;
+  --bg-2: #f4ebd8;
+  --bg-3: #e3d5b9;
+  --ink: #2f2519;
+  --ink-dim: #6e5e49;
+  --ink-faint: #a08e73;
+  --royal: #5d1f31;
+  --royal-bright: #7d2d44;
+  --royal-deep: #3f1422;
+  --royal-faint: rgba(93, 31, 49, .08);
+  --gold: #b08127;
+  --gold-bright: #8a5d10;
+  --gold-dim: #c9a35a;
+  --gold-faint: rgba(184, 137, 46, .13);
+  --ok: #2e7d4f;
+  --ok-faint: rgba(46, 125, 79, .12);
+  --fail: #b23a3a;
+  --fail-faint: rgba(178, 58, 58, .1);
+  --fuzzy: #a97412;
+  --fuzzy-faint: rgba(169, 116, 18, .13);
+  --font-en: Georgia, Cambria, "Times New Roman", serif;
+  --font-zh-title: "KaiTi", "STKaiti", "SimKai", Georgia, serif;
+  --font-zh-body: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --radius: 10px;
+  --shadow: 0 6px 26px rgba(74, 45, 15, .22);
+  --shadow-soft: 0 2px 10px rgba(74, 45, 15, .12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-zh-body);
+  font-size: 15px;
+  color: var(--ink);
+  background-color: var(--bg-0);
+  background-image:
+    radial-gradient(ellipse 95% 48% at 50% 0%, rgba(184, 137, 46, .20), transparent 70%),
+    radial-gradient(ellipse 80% 42% at 50% 108%, rgba(93, 31, 49, .10), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 3 53 28 28 53 3 28Z' fill='none' stroke='%23b08127' stroke-opacity='.12'/%3E%3Ccircle cx='28' cy='28' r='2.2' fill='%23b08127' fill-opacity='.14'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+  line-height: 1.6;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* 顶部柔和烛光层 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 30% at 50% -4%, rgba(255, 246, 224, .55), transparent 70%);
+  z-index: 0;
+}
+
+#app { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; }
+
+/* 触屏:去掉点击高亮和双击缩放延迟 */
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+::selection { background: var(--royal-faint); color: var(--royal-bright); }
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: var(--bg-0); }
+::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+
+/* ---------- 字体工具 ---------- */
+.en { font-family: var(--font-en); letter-spacing: .02em; }
+
+/* ---------- 图标 ---------- */
+.icon { width: 1em; height: 1em; display: inline-block; vertical-align: -0.12em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+/* ---------- 宫殿拱廊装饰带(内嵌 SVG 平铺,零外部依赖) ---------- */
+.arcade {
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M1 9V6L6 1.5 11 6v3' fill='none' stroke='%23b08127' stroke-width='1.1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: .75;
+}
+
+.arcade-thin {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim) 18%, var(--gold-dim) 82%, transparent);
+  opacity: .55;
+}
+
+/* ---------- 烫金双线框卡片 ---------- */
+.frame {
+  position: relative;
+  background: linear-gradient(180deg, #fffaf0, var(--bg-1));
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(184, 137, 46, .28);
+  border-radius: calc(var(--radius) - 4px);
+  pointer-events: none;
+}
+
+/* 角饰 */
+.corner { position: absolute; width: 14px; height: 14px; color: var(--gold-dim); opacity: .85; }
+.corner::before, .corner::after { content: ""; position: absolute; background: currentColor; }
+.corner::before { width: 14px; height: 1.5px; top: 0; }
+.corner::after { width: 1.5px; height: 14px; left: 0; }
+.corner.tl { top: 7px; left: 7px; }
+.corner.tr { top: 7px; right: 7px; transform: scaleX(-1); }
+.corner.bl { bottom: 7px; left: 7px; transform: scaleY(-1); }
+.corner.br { bottom: 7px; right: 7px; transform: scale(-1); }
+
+/* ---------- 标题 ---------- */
+.gold-title {
+  font-family: var(--font-zh-title);
+  color: var(--royal);
+  letter-spacing: .12em;
+  font-weight: normal;
+}
+
+/* ---------- 徽标 ---------- */
+.logo-text {
+  font-family: var(--font-en);
+  color: var(--royal);
+  letter-spacing: .26em;
+  font-size: 15px;
+  font-weight: bold;
+}
+.logo-sub {
+  font-family: var(--font-zh-title);
+  color: var(--gold-bright);
+  font-size: 12px;
+  letter-spacing: .38em;
+  margin-left: 2px;
+}
+
+/* ---------- 难度标签 ---------- */
+.lv-tag {
+  display: inline-block;
+  font-family: var(--font-zh-body);
+  font-size: 10px;
+  line-height: 1.5;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(93, 31, 49, .3);
+  color: var(--royal);
+  background: var(--royal-faint);
+  letter-spacing: .05em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
