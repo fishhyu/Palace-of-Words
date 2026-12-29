@@ -22,9 +22,9 @@ window.OfficerArt = (function () {
     const neck = female
       ? [[0, '#96654c'], [.55, '#bd8a6a'], [1, '#d5a383']]
       : [[0, '#7f5039'], [.55, '#a06c4d'], [1, '#b98361']];
-    /* 女警:暖栗色长发;男警:深棕短发 */
-    const hairA = female ? '#6e4833' : '#4b3a30';
-    const hairB = female ? '#251510' : '#1a1310';
+    /* 女警:暖栗色长发(比男警亮一档,刘海在深色背景里也看得清);男警:深棕短发 */
+    const hairA = female ? '#7c5338' : '#4b3a30';
+    const hairB = female ? '#301b13' : '#1a1310';
     const s = (id, x1, y1, x2, y2, stops) =>
       '<linearGradient id="' + u + '-' + id + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '">' +
       stops.map(st => '<stop offset="' + st[0] + '" stop-color="' + st[1] + '"' + (st[2] != null ? ' stop-opacity="' + st[2] + '"' : '') + '/>').join('') +
@@ -166,38 +166,46 @@ window.OfficerArt = (function () {
           '<path d="M456 108 L 450 108 L 446 142 L 454 140 Z" fill="#241a14"/>' +
           '<path d="M364 74 C 382 57 414 50 442 62" fill="none" stroke="#6b5848" stroke-width="2.4" opacity=".5" stroke-linecap="round"/>' +
           '<path d="M356 98 C 363 86 375 76 390 71" fill="none" stroke="#6b5848" stroke-width="2" opacity=".3" stroke-linecap="round"/>' +
-          /* 粗眉 */
-          '<path class="off-brow off-brow-l" d="M360 114 Q 378 105 396 112" fill="none" stroke="#2a1f19" stroke-width="5.4" stroke-linecap="round"/>' +
-          '<path class="off-brow off-brow-r" d="M440 114 Q 422 105 404 112" fill="none" stroke="#2a1f19" stroke-width="5.4" stroke-linecap="round"/>' +
-          /* 眼 */
+          /* 粗直眉(眉压眼,眉头略低) */
+          '<path class="off-brow off-brow-l" d="M358 112 Q 378 106 396 114" fill="none" stroke="#2a1f19" stroke-width="5.8" stroke-linecap="round"/>' +
+          '<path class="off-brow off-brow-r" d="M442 112 Q 422 106 404 114" fill="none" stroke="#2a1f19" stroke-width="5.8" stroke-linecap="round"/>' +
+          /* 窄长眼:比女警小一号,深眼窝、眼袋、眼角纹 */
           '<g class="off-eyes">' +
             '<g class="off-eye off-eye-l">' +
-              '<path d="M367 127 Q 381 116 395 127 Q 381 136 367 127 Z" fill="#f4ead7"/>' +
-              '<circle cx="381" cy="127" r="5.4" fill="url(#' + u + '-iris)"/>' +
-              '<circle cx="381" cy="127" r="2.5" fill="#150e0a"/>' +
-              '<circle cx="378.7" cy="125" r="1.5" fill="#fff6e6" opacity=".9"/>' +
-              '<path d="M367 127 Q 381 116 395 127" fill="none" stroke="#2a1c15" stroke-width="2.4" stroke-linecap="round"/>' +
-              '<path d="M370 133 Q 381 138 392 133" fill="none" stroke="#3a2318" stroke-width="1.2" opacity=".32"/>' +
+              '<path d="M368 128 Q 381 119 394 128 Q 381 135 368 128 Z" fill="#eadfc8"/>' +
+              '<circle cx="381" cy="128" r="4.8" fill="url(#' + u + '-iris)"/>' +
+              '<circle cx="381" cy="128" r="2.2" fill="#150e0a"/>' +
+              '<circle cx="379" cy="126.4" r="1.3" fill="#fff6e6" opacity=".9"/>' +
+              '<path d="M368 128 Q 381 119 394 128" fill="none" stroke="#2a1c15" stroke-width="2.8" stroke-linecap="round"/>' +
+              '<path d="M368 128 L 363 127.4" fill="none" stroke="#2a1c15" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>' +
+              '<path d="M370 135 Q 381 140 392 135" fill="none" stroke="#3a2318" stroke-width="1.4" opacity=".42"/>' +
+              '<path d="M372 138.5 Q 381 142 390 138.5" fill="none" stroke="#3a2318" stroke-width="1.1" opacity=".24"/>' +
             '</g>' +
             '<g class="off-eye off-eye-r">' +
-              '<path d="M405 127 Q 419 116 433 127 Q 419 136 405 127 Z" fill="#f4ead7"/>' +
-              '<circle cx="419" cy="127" r="5.4" fill="url(#' + u + '-iris)"/>' +
-              '<circle cx="419" cy="127" r="2.5" fill="#150e0a"/>' +
-              '<circle cx="416.7" cy="125" r="1.5" fill="#fff6e6" opacity=".9"/>' +
-              '<path d="M405 127 Q 419 116 433 127" fill="none" stroke="#2a1c15" stroke-width="2.4" stroke-linecap="round"/>' +
-              '<path d="M408 133 Q 419 138 430 133" fill="none" stroke="#3a2318" stroke-width="1.2" opacity=".32"/>' +
+              '<path d="M406 128 Q 419 119 432 128 Q 419 135 406 128 Z" fill="#eadfc8"/>' +
+              '<circle cx="419" cy="128" r="4.8" fill="url(#' + u + '-iris)"/>' +
+              '<circle cx="419" cy="128" r="2.2" fill="#150e0a"/>' +
+              '<circle cx="417" cy="126.4" r="1.3" fill="#fff6e6" opacity=".9"/>' +
+              '<path d="M406 128 Q 419 119 432 128" fill="none" stroke="#2a1c15" stroke-width="2.8" stroke-linecap="round"/>' +
+              '<path d="M432 128 L 437 127.4" fill="none" stroke="#2a1c15" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>' +
+              '<path d="M408 135 Q 419 140 430 135" fill="none" stroke="#3a2318" stroke-width="1.4" opacity=".42"/>' +
+              '<path d="M410 138.5 Q 419 142 428 138.5" fill="none" stroke="#3a2318" stroke-width="1.1" opacity=".24"/>' +
             '</g>' +
           '</g>' +
-          /* 鼻 */
-          '<path d="M404 123 C 406 133 408 142 405 148" fill="none" stroke="#9c6a4c" stroke-width="2.2" opacity=".5" stroke-linecap="round"/>' +
-          '<path d="M398 122 L 398 145" stroke="#ffe4bf" stroke-width="2.2" opacity=".2" stroke-linecap="round"/>' +
-          '<path d="M390 151 Q 397 158 404 155 Q 408 153 411 151" fill="none" stroke="#7c4c36" stroke-width="2.3" opacity=".65" stroke-linecap="round"/>' +
-          /* 嘴:四种静态(中性 / 笑 / 皱眉 / 怀疑歪嘴) + 说话张口 */
-          '<path class="off-mouth-closed off-mouth-neutral" d="M385 169 Q 400 172 415 169" fill="none" stroke="#6f4034" stroke-width="3" stroke-linecap="round"/>' +
-          '<path class="off-mouth-closed off-mouth-smile" d="M380 165 Q 400 183 420 165" fill="none" stroke="#6f4034" stroke-width="3.4" stroke-linecap="round"/>' +
-          '<path class="off-mouth-closed off-mouth-frown" d="M384 174 Q 400 160 416 174" fill="none" stroke="#6f4034" stroke-width="3.3" stroke-linecap="round"/>' +
-          '<path class="off-mouth-closed off-mouth-smirk" d="M384 172 Q 400 168 414 169 Q 419 168 421 164" fill="none" stroke="#6f4034" stroke-width="3.2" stroke-linecap="round"/>' +
-          '<path d="M391 178 Q 400 182 409 178" fill="none" stroke="#a06a55" stroke-width="2.2" opacity=".45" stroke-linecap="round"/>' +
+          /* 大鼻子:长鼻梁、宽鼻翼 */
+          '<path d="M405 121 C 408 132 410 143 407 149" fill="none" stroke="#9c6a4c" stroke-width="2.6" opacity=".55" stroke-linecap="round"/>' +
+          '<path d="M397 122 L 397 146" stroke="#ffe4bf" stroke-width="2.4" opacity=".22" stroke-linecap="round"/>' +
+          '<path d="M387 151 Q 394 159 403 156 Q 409 154 414 151" fill="none" stroke="#7c4c36" stroke-width="2.7" opacity=".7" stroke-linecap="round"/>' +
+          '<path d="M386 148 Q 383 152 387 155 M415 148 Q 418 152 414 155" fill="none" stroke="#7c4c36" stroke-width="1.8" opacity=".5" stroke-linecap="round"/>' +
+          /* 下颌线 */
+          '<path d="M446 160 C 438 178 422 190 400 193" fill="none" stroke="#6e4630" stroke-width="2" opacity=".35" stroke-linecap="round"/>' +
+          /* 嘴:薄而宽(线描,不上唇色)四种静态 + 说话张口 + 下巴沟 */
+          '<path class="off-mouth-closed off-mouth-neutral" d="M382 169 Q 400 172 418 169" fill="none" stroke="#6f4034" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<path class="off-mouth-closed off-mouth-smile" d="M377 165 Q 400 184 423 165" fill="none" stroke="#6f4034" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<path class="off-mouth-closed off-mouth-frown" d="M382 174 Q 400 160 418 174" fill="none" stroke="#6f4034" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<path class="off-mouth-closed off-mouth-smirk" d="M383 172 Q 400 168 416 169 Q 421 168 423 164" fill="none" stroke="#6f4034" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<path d="M391 179 Q 400 183 409 179" fill="none" stroke="#a06a55" stroke-width="2.2" opacity=".45" stroke-linecap="round"/>' +
+          '<path d="M395 186 Q 400 188.5 405 186" fill="none" stroke="#8a583e" stroke-width="1.6" opacity=".35" stroke-linecap="round"/>' +
           /* 眉间川字纹(严肃/怀疑时显示) + 笑纹(满意时显示) */
           '<g class="off-crease"><path d="M398 114 L 399 123 M402 114 L 401 123" fill="none" stroke="#7c4c36" stroke-width="1.8" stroke-linecap="round"/></g>' +
           '<g class="off-smile-lines"><path d="M373 163 Q 370 158 372 154 M427 163 Q 430 158 428 154" fill="none" stroke="#8a583e" stroke-width="1.8" stroke-linecap="round"/></g>' +
@@ -255,57 +263,74 @@ window.OfficerArt = (function () {
           '<circle cx="448.2" cy="141" r="1.1" fill="#fff3d0"/>' +
           /* 脸(窄、尖下巴) */
           '<path d="M400 62 C 430 62 446 86 446 115 C 446 138 441 156 431 171 C 422 184 412 191 400 191 C 388 191 378 184 369 171 C 359 156 354 138 354 115 C 354 86 370 62 400 62 Z" fill="url(#' + u + '-skin)"/>' +
-          /* 右侧轻阴影 + 左额暖光 + 腮红 */
+          /* 右侧轻阴影 + 左额暖光 */
           '<path d="M431 76 C 444 92 448 124 440 152 C 433 171 419 184 400 190 C 418 180 429 163 434 139 C 438 119 437 95 431 76 Z" fill="#3a2016" opacity=".18"/>' +
-          '<ellipse cx="380" cy="88" rx="18" ry="9" transform="rotate(-14 380 88)" fill="#ffe0b3" opacity=".32"/>' +
-          '<ellipse cx="371" cy="149" rx="9" ry="5" fill="#e08a84" opacity=".22"/>' +
-          '<ellipse cx="429" cy="149" rx="9" ry="5" fill="#e08a84" opacity=".18"/>' +
-          /* 长发顶 + 斜刘海 + 垂在脸侧的发丝 */
-          '<path d="M352 126 C 347 80 366 40 400 38 C 436 40 456 82 450 128 C 448 114 445 102 438 92 C 427 79 407 74 389 78 C 373 82 360 96 355 114 C 353 118 352 122 352 126 Z" fill="url(#' + u + '-hair)"/>' +
-          '<path d="M368 92 C 382 72 410 62 436 70 C 448 74 454 84 454 98 C 446 82 428 74 408 76 C 388 78 374 86 366 98 Z" fill="url(#' + u + '-hair)"/>' +
-          '<path d="M354 112 C 349 136 351 162 359 188 C 363 200 371 210 381 217" fill="none" stroke="#35211a" stroke-width="4" stroke-linecap="round"/>' +
-          '<path d="M446 112 C 451 136 449 162 441 188 C 437 200 429 210 419 217" fill="none" stroke="#2c1a14" stroke-width="4" stroke-linecap="round"/>' +
-          '<path d="M366 68 C 384 53 414 50 438 62" fill="none" stroke="#a06a48" stroke-width="2.2" opacity=".55" stroke-linecap="round"/>' +
-          /* 细挑眉 */
-          '<path class="off-brow off-brow-l" d="M365 111 Q 380 103 395 109" fill="none" stroke="#3a261c" stroke-width="3.2" stroke-linecap="round"/>' +
-          '<path class="off-brow off-brow-r" d="M435 111 Q 420 103 405 109" fill="none" stroke="#3a261c" stroke-width="3.2" stroke-linecap="round"/>' +
-          /* 大眼 + 长睫毛 */
+          '<ellipse cx="380" cy="92" rx="16" ry="8" transform="rotate(-14 380 92)" fill="#ffe0b3" opacity=".28"/>' +
+          /* 长发顶 + 盖住额头的斜刘海(到眉毛上方) + 垂在脸侧的发丝 */
+          '<path d="M350 124 C 346 82 366 42 400 40 C 436 42 456 80 452 124 C 450 114 448 106 442 100 C 434 92 424 92 416 96 C 406 100 398 101 390 97 C 382 93 374 95 366 100 C 360 104 354 112 350 124 Z" fill="url(#' + u + '-hair)"/>' +
+          '<path d="M378 56 C 392 72 410 86 432 96" fill="none" stroke="#1f130e" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>' +
+          '<path d="M364 84 C 381 67 410 58 436 66" fill="none" stroke="#c0895f" stroke-width="2.4" opacity=".5" stroke-linecap="round"/>' +
+          '<path d="M354 112 C 349 136 351 162 359 188 C 363 200 371 210 381 217" fill="none" stroke="#3a241c" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M446 112 C 451 136 449 162 441 188 C 437 200 429 210 419 217" fill="none" stroke="#301d16" stroke-width="4" stroke-linecap="round"/>' +
+          /* 腮红 + 右脸颊的痣 */
+          '<ellipse cx="366" cy="151" rx="9" ry="4.5" fill="#e08a84" opacity=".26"/>' +
+          '<ellipse cx="434" cy="151" rx="9" ry="4.5" fill="#e08a84" opacity=".22"/>' +
+          '<circle cx="430" cy="158" r="1.5" fill="#6b4030" opacity=".75"/>' +
+          /* 细高挑眉(明显拱形) */
+          '<path class="off-brow off-brow-l" d="M367 112 Q 380 103 394 110" fill="none" stroke="#4a2f22" stroke-width="3" stroke-linecap="round"/>' +
+          '<path class="off-brow off-brow-r" d="M433 112 Q 420 103 406 110" fill="none" stroke="#4a2f22" stroke-width="3" stroke-linecap="round"/>' +
+          /* 大圆眼:眼影 + 双眼皮 + 长睫毛(外眼角两根) */
+          '<ellipse cx="381" cy="120" rx="15" ry="4.6" fill="#8a5648" opacity=".26"/>' +
+          '<ellipse cx="419" cy="120" rx="15" ry="4.6" fill="#8a5648" opacity=".24"/>' +
           '<g class="off-eyes">' +
             '<g class="off-eye off-eye-l">' +
-              '<path d="M366 127 Q 381 114 396 127 Q 381 137 366 127 Z" fill="#f6ecda"/>' +
-              '<circle cx="381" cy="127" r="5.9" fill="url(#' + u + '-iris)"/>' +
-              '<circle cx="381" cy="127" r="2.7" fill="#150e0a"/>' +
-              '<circle cx="378.5" cy="124.6" r="1.7" fill="#fff6e6" opacity=".92"/>' +
-              '<path d="M366 127 Q 381 114 396 127" fill="none" stroke="#1f1410" stroke-width="3" stroke-linecap="round"/>' +
-              '<path d="M366 127 L 361 124" fill="none" stroke="#1f1410" stroke-width="2.4" stroke-linecap="round"/>' +
-              '<path d="M369 133 Q 381 139 393 133" fill="none" stroke="#3a2318" stroke-width="1.2" opacity=".28"/>' +
+              '<path d="M364 127 Q 381 111 398 127 Q 381 139 364 127 Z" fill="#faf1e2"/>' +
+              '<circle cx="381" cy="127" r="6.4" fill="url(#' + u + '-iris)"/>' +
+              '<circle cx="381" cy="127" r="3" fill="#150e0a"/>' +
+              '<circle cx="378.2" cy="124.2" r="1.9" fill="#fff6e6" opacity=".95"/>' +
+              '<path d="M364 127 Q 381 111 398 127" fill="none" stroke="#1c120e" stroke-width="3.2" stroke-linecap="round"/>' +
+              '<path d="M365 126 L 359 121.5 M369 120.5 L 364 115" fill="none" stroke="#1c120e" stroke-width="2" stroke-linecap="round"/>' +
+              '<path d="M367 117.5 Q 381 107 395 117.5" fill="none" stroke="#6a4230" stroke-width="1.3" opacity=".55"/>' +
+              '<path d="M369 136.5 Q 381 142.5 393 136.5" fill="none" stroke="#3a2318" stroke-width="1.2" opacity=".3"/>' +
             '</g>' +
             '<g class="off-eye off-eye-r">' +
-              '<path d="M404 127 Q 419 114 434 127 Q 419 137 404 127 Z" fill="#f6ecda"/>' +
-              '<circle cx="419" cy="127" r="5.9" fill="url(#' + u + '-iris)"/>' +
-              '<circle cx="419" cy="127" r="2.7" fill="#150e0a"/>' +
-              '<circle cx="416.5" cy="124.6" r="1.7" fill="#fff6e6" opacity=".92"/>' +
-              '<path d="M404 127 Q 419 114 434 127" fill="none" stroke="#1f1410" stroke-width="3" stroke-linecap="round"/>' +
-              '<path d="M434 127 L 439 124" fill="none" stroke="#1f1410" stroke-width="2.4" stroke-linecap="round"/>' +
-              '<path d="M407 133 Q 419 139 431 133" fill="none" stroke="#3a2318" stroke-width="1.2" opacity=".28"/>' +
+              '<path d="M402 127 Q 419 111 436 127 Q 419 139 402 127 Z" fill="#faf1e2"/>' +
+              '<circle cx="419" cy="127" r="6.4" fill="url(#' + u + '-iris)"/>' +
+              '<circle cx="419" cy="127" r="3" fill="#150e0a"/>' +
+              '<circle cx="416.2" cy="124.2" r="1.9" fill="#fff6e6" opacity=".95"/>' +
+              '<path d="M402 127 Q 419 111 436 127" fill="none" stroke="#1c120e" stroke-width="3.2" stroke-linecap="round"/>' +
+              '<path d="M435 126 L 441 121.5 M431 120.5 L 436 115" fill="none" stroke="#1c120e" stroke-width="2" stroke-linecap="round"/>' +
+              '<path d="M405 117.5 Q 419 107 433 117.5" fill="none" stroke="#6a4230" stroke-width="1.3" opacity=".55"/>' +
+              '<path d="M407 136.5 Q 419 142.5 431 136.5" fill="none" stroke="#3a2318" stroke-width="1.2" opacity=".3"/>' +
             '</g>' +
           '</g>' +
-          /* 小鼻子 */
-          '<path d="M403 126 C 404 133 405 140 404 145" fill="none" stroke="#9c6a4c" stroke-width="2" opacity=".38" stroke-linecap="round"/>' +
-          '<path d="M398 124 L 398 143" stroke="#ffe4bf" stroke-width="2" opacity=".24" stroke-linecap="round"/>' +
-          '<path d="M392 149 Q 398 154 404 152 Q 407 151 409 149" fill="none" stroke="#7c4c36" stroke-width="2" opacity=".55" stroke-linecap="round"/>' +
-          /* 红唇:四种静态 + 说话张口 */
-          '<path class="off-mouth-closed off-mouth-neutral" d="M386 168.5 Q 400 173 414 168.5" fill="none" stroke="#a84a5c" stroke-width="3.6" stroke-linecap="round"/>' +
-          '<path class="off-mouth-closed off-mouth-smile" d="M381 165 Q 400 184 419 165" fill="none" stroke="#a84a5c" stroke-width="3.8" stroke-linecap="round"/>' +
-          '<path class="off-mouth-closed off-mouth-frown" d="M385 174.5 Q 400 161 415 174.5" fill="none" stroke="#a84a5c" stroke-width="3.6" stroke-linecap="round"/>' +
-          '<path class="off-mouth-closed off-mouth-smirk" d="M385 172.5 Q 400 168.5 413 169.5 Q 418 168.5 420 164.5" fill="none" stroke="#a84a5c" stroke-width="3.5" stroke-linecap="round"/>' +
-          '<path d="M392 179 Q 400 183 408 179" fill="none" stroke="#d6959b" stroke-width="2.2" opacity=".55" stroke-linecap="round"/>' +
+          /* 小巧的鼻:只画鼻头一小段 + 鼻尖高光 */
+          '<path d="M398 145 Q 400 152 406 150" fill="none" stroke="#8a5a44" stroke-width="2" opacity=".6" stroke-linecap="round"/>' +
+          '<circle cx="397.5" cy="145.5" r="2" fill="#fff0d8" opacity=".38"/>' +
+          /* 饱满红唇(填充唇形):中性 / 笑 / 撇嘴 / 歪嘴 + 说话张口 */
+          '<g class="off-mouth-closed off-mouth-neutral">' +
+            '<path d="M385 168 Q 393 162.5 400 165.5 Q 407 162.5 415 168 Q 409 176.5 400 177.5 Q 391 176.5 385 168 Z" fill="#b04a60"/>' +
+            '<path d="M388 169.5 Q 400 172 412 169.5" fill="none" stroke="#7e2e40" stroke-width="1.4" stroke-linecap="round"/>' +
+          '</g>' +
+          '<g class="off-mouth-closed off-mouth-smile">' +
+            '<path d="M379 162 Q 389 164.5 400 167 Q 411 164.5 421 162 Q 413 179 400 181 Q 387 179 379 162 Z" fill="#b04a60"/>' +
+            '<path d="M385 167 Q 400 172.5 415 167" fill="none" stroke="#7e2e40" stroke-width="1.4" stroke-linecap="round"/>' +
+            '<path d="M392 176.5 Q 400 179.5 408 176.5" fill="none" stroke="#eaa7b1" stroke-width="1.6" opacity=".75" stroke-linecap="round"/>' +
+          '</g>' +
+          '<g class="off-mouth-closed off-mouth-frown">' +
+            '<path d="M384 176 Q 392 169.5 400 170 Q 408 169.5 416 176 Q 411 184 400 185 Q 389 184 384 176 Z" fill="#b04a60"/>' +
+            '<path d="M387 177 Q 400 171 413 177" fill="none" stroke="#7e2e40" stroke-width="1.4" stroke-linecap="round"/>' +
+          '</g>' +
+          '<g class="off-mouth-closed off-mouth-smirk">' +
+            '<path d="M385 173 Q 394 168.5 402 170 Q 410 166.5 416 168 Q 420 164.5 422 162 Q 419 172.5 408 175 Q 395 177 385 173 Z" fill="#b04a60"/>' +
+            '<path d="M390 173 Q 404 170 416 166" fill="none" stroke="#7e2e40" stroke-width="1.4" stroke-linecap="round"/>' +
+          '</g>' +
           '<g class="off-crease"><path d="M398 114 L 399 123 M402 114 L 401 123" fill="none" stroke="#8a583e" stroke-width="1.7" stroke-linecap="round"/></g>' +
-          '<g class="off-smile-lines"><path d="M374 163 Q 371 158 373 154 M426 163 Q 429 158 427 154" fill="none" stroke="#9c6a58" stroke-width="1.7" stroke-linecap="round"/></g>' +
+          '<g class="off-smile-lines"><path d="M373 162 Q 370 157 372 153 M427 162 Q 430 157 428 153" fill="none" stroke="#9c6a58" stroke-width="1.7" stroke-linecap="round"/></g>' +
           '<g class="off-mouth-open">' +
-            '<ellipse cx="400" cy="171" rx="11" ry="7.6" fill="#3a161c" stroke="#a84a5c" stroke-width="1.9"/>' +
-            '<ellipse cx="400" cy="175" rx="6" ry="2.6" fill="#8a4048"/>' +
-            '<path d="M391 168 Q 400 165 409 168" fill="none" stroke="#e9dcc5" stroke-width="1.9" opacity=".85"/>' +
+            '<ellipse cx="400" cy="171" rx="11.5" ry="8.4" fill="#3a161c" stroke="#b04a60" stroke-width="2.4"/>' +
+            '<ellipse cx="400" cy="175.4" rx="6.2" ry="2.8" fill="#8a4048"/>' +
+            '<path d="M390 167.5 Q 400 164.5 410 167.5" fill="none" stroke="#f0e4cf" stroke-width="2" opacity=".9"/>' +
           '</g>' +
         '</g>' +
       '</g>' +
