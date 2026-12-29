@@ -223,11 +223,12 @@ window.OfficerArt = (function () {
   function personFemale(u) {
     return '<g class="off-person">' +
       '<g class="off-breathe">' +
-        /* 长发后层(披在肩后,先从椅子前画出,再被身体盖住一部分) */
+        /* 短发后层:齐下巴的波波头,垫在脖子与肩后(两侧比脸宽出一圈,发尾垂到下巴) */
         '<g class="off-hair-back">' +
-          '<path d="M400 38 C 441 38 463 66 465 102 C 469 140 477 182 470 236 C 467 251 456 260 444 262 L 356 262 C 344 260 333 251 330 236 C 323 182 331 140 335 102 C 337 66 359 38 400 38 Z" fill="url(#' + u + '-hair)"/>' +
-          '<path d="M344 128 C 337 168 340 208 349 244" fill="none" stroke="#a06a48" stroke-width="2.4" opacity=".45" stroke-linecap="round"/>' +
-          '<path d="M456 128 C 463 168 460 208 451 244" fill="none" stroke="#7a4a30" stroke-width="2.2" opacity=".4" stroke-linecap="round"/>' +
+          '<path d="M400 36 C 444 36 468 68 470 106 C 472 142 472 174 460 196 C 449 212 430 214 412 208 L 388 208 C 370 214 351 212 340 196 C 328 174 328 142 330 106 C 332 68 356 36 400 36 Z" fill="url(#' + u + '-hair)"/>' +
+          '<path d="M344 128 C 339 156 341 180 351 198" fill="none" stroke="#a06a48" stroke-width="2.4" opacity=".45" stroke-linecap="round"/>' +
+          '<path d="M456 128 C 461 156 459 180 449 198" fill="none" stroke="#7a4a30" stroke-width="2.2" opacity=".4" stroke-linecap="round"/>' +
+          '<path d="M342 194 C 348 206 360 210 372 208 M458 194 C 452 206 440 210 428 208" fill="none" stroke="#3a241c" stroke-width="3.4" stroke-linecap="round"/>' +
         '</g>' +
         /* 细脖子 */
         '<path d="M380 166 L380 216 C 388 224 412 224 420 216 L420 166 Z" fill="url(#' + u + '-neck)"/>' +
@@ -266,12 +267,12 @@ window.OfficerArt = (function () {
           /* 右侧轻阴影 + 左额暖光 */
           '<path d="M431 76 C 444 92 448 124 440 152 C 433 171 419 184 400 190 C 418 180 429 163 434 139 C 438 119 437 95 431 76 Z" fill="#3a2016" opacity=".18"/>' +
           '<ellipse cx="380" cy="92" rx="16" ry="8" transform="rotate(-14 380 92)" fill="#ffe0b3" opacity=".28"/>' +
-          /* 长发顶 + 盖住额头的斜刘海(到眉毛上方) + 垂在脸侧的发丝 */
+          /* 短发顶 + 盖住额头的斜刘海(到眉毛上方) + 耳前的短鬓发(一侧略长,别在耳后) */
           '<path d="M350 124 C 346 82 366 42 400 40 C 436 42 456 80 452 124 C 450 114 448 106 442 100 C 434 92 424 92 416 96 C 406 100 398 101 390 97 C 382 93 374 95 366 100 C 360 104 354 112 350 124 Z" fill="url(#' + u + '-hair)"/>' +
           '<path d="M378 56 C 392 72 410 86 432 96" fill="none" stroke="#1f130e" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>' +
           '<path d="M364 84 C 381 67 410 58 436 66" fill="none" stroke="#c0895f" stroke-width="2.4" opacity=".5" stroke-linecap="round"/>' +
-          '<path d="M354 112 C 349 136 351 162 359 188 C 363 200 371 210 381 217" fill="none" stroke="#3a241c" stroke-width="4" stroke-linecap="round"/>' +
-          '<path d="M446 112 C 451 136 449 162 441 188 C 437 200 429 210 419 217" fill="none" stroke="#301d16" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M347 108 C 343 118 342 130 345 140" fill="none" stroke="#3a241c" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<path d="M453 108 C 457 120 458 136 454 156 C 452 166 448 174 443 180" fill="none" stroke="#301d16" stroke-width="4.5" stroke-linecap="round"/>' +
           /* 腮红 + 右脸颊的痣 */
           '<ellipse cx="366" cy="151" rx="9" ry="4.5" fill="#e08a84" opacity=".26"/>' +
           '<ellipse cx="434" cy="151" rx="9" ry="4.5" fill="#e08a84" opacity=".22"/>' +
