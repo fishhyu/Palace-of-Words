@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>警官场景预览 · 案件审讯室</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/cases.css">
+<link rel="stylesheet" href="../css/officer.css">
+<link rel="stylesheet" href="../css/officer-art.css">
+<style>
+  .pv-wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 70px; }
+  .pv-head { text-align: center; margin-bottom: 14px; }
+  .pv-head h1 { font-family: var(--font-zh-title); font-weight: normal; color: var(--royal); font-size: 26px; letter-spacing: .12em; margin: 4px 0; }
+  .pv-head p { font-size: 12.5px; color: var(--ink-dim); line-height: 1.8; }
+  .pv-toolbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: rgba(252, 247, 236, .96); border: 1px solid var(--gold-dim);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; box-shadow: var(--shadow-soft);
+  }
+  .pv-toolbar .btn { padding: 6px 11px; font-size: 13px; }
+  .pv-toolbar label { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink); cursor: pointer; user-select: none; }
+  .pv-toolbar .pv-hint { font-size: 12px; color: var(--ink-dim); margin-left: auto; }
+  .pv-sec { display: flex; align-items: center; gap: 10px; margin: 26px 0 10px; }
+  .pv-sec h2 { font-family: var(--font-zh-title); font-weight: normal; color: var(--royal); font-size: 19px; letter-spacing: .1em; }
+  .pv-sec .pv-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-dim), transparent); opacity: .7; }
+  .pv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .pv-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .pv-grid { grid-template-columns: 1fr; } }
+  .pv-item { min-width: 0; }
+  .pv-item .off-scene { height: auto; aspect-ratio: 800 / 360; margin-bottom: 6px; cursor: pointer; }
+  .pv-item .pv-cap { font-size: 12.5px; color: var(--ink-dim); text-align: center; }
+  .pv-item.pv-sel .off-scene { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .pv-mock-sel { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .pv-main { max-width: 780px; margin: 0 auto; }
+  .pv-mock-note { font-size: 12px; color: var(--ink-dim); margin: 4px 0 14px; line-height: 1.7; }
+  /* 冻结:暂停所有动画,方便截图;说话态固定为张口 */
+  .pv-freeze .off-scene * { animation-play-state: paused !important; }
+  .pv-freeze .off-scene[data-state="speaking"] .off-mouth-open { animation: none !important; opacity: 1 !important; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l5 4.5v-14l-5 4.5H4Z"/><path d="M16 9a4.3 4.3 0 0 1 0 6M18.6 6.6a8 8 0 0 1 0 10.8"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M17 9a5 5 0 0 0-10 0c0 2.4 1.4 3.5 2.8 4.8 1.2 1.1 2 2 2 3.4 0 1.6-1 2.8-2.5 2.8"/><path d="M17 9c0 2.6-1.6 4-3 5.4"/><circle cx="11.8" cy="9" r="1.6"/></symbol>
+</svg>
+<div class="pv-wrap">
+  <div class="pv-head">
+    <h1>警官场景预览</h1>
+    <p>开发预览页 · 不属于游戏本体(不链接在 index.html 里)<br>点任意画面可选中,再用上方按钮试「说话 / 倾听推近 / 表情反应」</p>
+  </div>
+
+  <div class="pv-toolbar">
+    <button type="button" class="btn" data-pv-state="idle">待机</button>
+    <button type="button" class="btn" data-pv-state="speaking">说话</button>
+    <button type="button" class="btn" data-pv-state="listening">倾听(推近)</button>
+    <button type="button" class="btn" data-pv-react="nod">点头</button>
+    <button type="button" class="btn" data-pv-react="shake">摇头</button>
+    <button type="button" class="btn" data-pv-react="slam">拍桌</button>
+    <button type="button" class="btn" data-pv-react="sigh">叹气</button>
+    <label><input type="checkbox" id="pv-freeze"> 冻结动画(截图用)</label>
+    <span class="pv-hint" id="pv-sel-hint">未选中画面:点一下任意画面</span>
+  </div>
+
+  <div class="pv-sec"><h2>男警 · 各状态</h2><span class="pv-line"></span></div>
+  <div class="pv-grid" id="pv-male"></div>
+
+  <div class="pv-sec"><h2>女警 · 各状态</h2><span class="pv-line"></span></div>
+  <div class="pv-grid" id="pv-female"></div>
+
+  <div class="pv-sec"><h2>放进真实卡片里的样子(宽度同审讯页)</h2><span class="pv-line"></span></div>
+  <div class="pv-main">
+    <p class="pv-mock-note">下面用游戏里真实的问话卡 / 判决卡样式包住场景,看和羊皮纸金框搭不搭。第一张:显示字幕;第二张:关闭字幕(听音辨问);第三张:判决卡。</p>
+    <div id="pv-mocks"></div>
+  </div>
+</div>
+
+<script src="../js/officer-art.js"></script>
+<script src="../js/officer.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var QUESTIONS = [
+    { key: 'idle', label: '待机 · 平静', opts: { mood: 'neutral' }, state: 'idle' },
+    { key: 'speaking', label: '说话(朗读问话)', opts: { mood: 'neutral' }, state: 'speaking' },
+    { key: 'listening', label: '倾听 · 镜头推近', opts: { mood: 'neutral' }, state: 'listening' },
+    { key: 'pleased', label: '满意 · 表情(嫌疑下降)', opts: { mood: 'pleased' }, state: 'idle' },
+    { key: 'stern', label: '严肃 · 表情(嫌疑上升)', opts: { mood: 'stern' }, state: 'idle' },
+    { key: 'doubtful', label: '怀疑 · 表情(判决:证据不足)', opts: { mood: 'doubtful' }, state: 'idle' }
+  ];
+
+  function sheetHtml(persona) {
+    return QUESTIONS.map(function (q) {
+      var scene = Officer.markup({ persona: persona, variant: 'question', mood: q.opts.mood, react: '' });
+      return '<div class="pv-item" data-init-state="' + q.state + '">' + scene +
+        '<div class="pv-cap">' + q.label + '</div></div>';
+    }).join('');
+  }
+
+  function applyInit(root) {
+    root.querySelectorAll('.pv-item[data-init-state]').forEach(function (item) {
+      var s = item.querySelector('.off-scene');
+      if (!s) return;
+      var st = item.getAttribute('data-init-state');
+      s.setAttribute('data-state', st);
+      s.setAttribute('data-shot', st === 'listening' ? 'close' : 'wide');
+    });
+  }
+
+  document.getElementById('pv-male').innerHTML = sheetHtml('male');
+  document.getElementById('pv-female').innerHTML = sheetHtml('female');
+  applyInit(document.getElementById('pv-male'));
+  applyInit(document.getElementById('pv-female'));
+
+  /* 真实卡片里的效果 */
+  var qText = 'You were three months behind on rent, and you had a quarrel with Chloe. Did you take her watch?';
+  var qZh = '你欠了三个月房租,又和克洛伊大吵了一架。她的手表是你拿的吗?';
+
+  function qCardHtml(opts, revealed) {
+    var scene = Officer.markup({ persona: opts.persona, variant: 'question', mood: 'neutral', react: '' });
+    return '<div class="case-question-card frame has-scene' + (revealed ? ' show-text' : '') + '"' + (revealed ? ' data-revealed="1"' : '') + '>' +
+      scene +
+      '<div class="case-officer-row"><span class="case-officer-badge">警官</span>' +
+      '<div class="case-q-actions">' +
+      '<button type="button" class="btn ghost case-play-slow">慢速</button>' +
+      '<button type="button" class="btn ghost case-play">' + UIicon('volume') + ' 重听</button>' +
+      '</div></div>' +
+      '<div class="case-question-text"><p class="en">' + qText + '</p><p class="case-q-zh">' + qZh + '</p></div>' +
+      '<div class="case-question-mask">' + UIicon('ear') + ' 先听警官问话。没听清可以重听;想边听边看,点右上角「字幕」。</div>' +
+      '</div>';
+  }
+
+  function UIicon(name) {
+    return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-' + name + '"/></svg>';
+  }
+
+  var verdictScene = Officer.markup({ persona: 'male', variant: 'verdict', mood: 'pleased', react: '' });
+  var mockHtml =
+    qCardHtml({ persona: 'male' }, true) +
+    qCardHtml({ persona: 'female' }, false) +
+    '<div class="case-verdict frame">' +
+      verdictScene +
+      '<div class="case-brief-no">CASE-02 · 审讯结束</div>' +
+      '<div class="case-verdict-stamp cleared">摆脱嫌疑</div>' +
+      '<h1 class="case-verdict-title">你洗清了嫌疑</h1>' +
+      '<p class="case-verdict-sub">Klara 在走廊里拦住了你,承认一切是她做的。警官合上案卷:你可以走了。</p>' +
+    '</div>';
+  document.getElementById('pv-mocks').innerHTML = mockHtml;
+
+  /* 选中 + 工具栏控制(走真正的 Officer 控制器) */
+  var selected = null;
+  var hint = document.getElementById('pv-sel-hint');
+
+  function select(scene) {
+    document.querySelectorAll('.pv-item.pv-sel, .pv-mock-sel').forEach(function (n) { n.classList.remove('pv-sel', 'pv-mock-sel'); });
+    selected = scene;
+    if (scene) {
+      scene.classList.add('pv-mock-sel');
+      var item = scene.closest('.pv-item');
+      if (item) item.classList.add('pv-sel');
+      Officer.attach(scene);
+      hint.textContent = '已选中:' + (scene.getAttribute('data-persona') === 'female' ? '女警' : '男警') + ' · 用上面按钮试状态和反应';
+    } else {
+      hint.textContent = '未选中画面:点一下任意画面';
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest && e.target.closest('.off-scene');
+    if (!s) return;
+    select(s);
+  });
+
+  document.querySelectorAll('[data-pv-state]').forEach(function (btn) {
+    btn.onclick = function () {
+      if (!selected) { hint.textContent = '先点一下画面,再按按钮'; return; }
+      Officer.setState(btn.getAttribute('data-pv-state'));
+    };
+  });
+  document.querySelectorAll('[data-pv-react]').forEach(function (btn) {
+    btn.onclick = function () {
+      if (!selected) { hint.textContent = '先点一下画面,再按按钮'; return; }
+      Officer.react(btn.getAttribute('data-pv-react'));
+    };
+  });
+
+  document.getElementById('pv-freeze').onchange = function () {
+    document.body.classList.toggle('pv-freeze', this.checked);
+  };
+})();
+</script>
+</body>
+</html>
