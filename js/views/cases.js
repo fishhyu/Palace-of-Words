@@ -374,9 +374,12 @@
     const seq = askSeq;
     const token = speakSeq;
     const words = String(currentQ.text).trim().split(/\s+/).length;
+    /* 警官问话:男警官用男声,女警官用女声 */
+    const cdef = currentRun && CASES.byId[currentRun.caseId];
+    const persona = (window.Officer && cdef) ? Officer.personaFor(cdef) : 'male';
     return Speech.speak(currentQ.text, {
       rate: rate,
-      pitch: 0.85,
+      persona: persona,
       onstart: function () {
         if (seq !== askSeq || token !== speakSeq) return;
         if (window.Officer) Officer.setState('speaking');

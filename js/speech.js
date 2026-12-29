@@ -2,6 +2,8 @@
  * 案件审讯室 · 语音封装
  * 朗读用浏览器内置 SpeechSynthesis;听写用 SpeechRecognition / webkitSpeechRecognition。
  * 识别需要浏览器支持、麦克风授权,通常还需要联网;没有时由界面退回文字输入。
+ * 警官问话朗读支持 opts.persona='male'|'female':按警官性别自动挑男声/女声,
+ * 找不到对应声源时退回默认英语声源并调整音高近似。
  * ============================================================ */
 window.Speech = (function () {
   'use strict';
@@ -31,6 +33,49 @@ window.Speech = (function () {
     return en.find(function (v) { return /en[-_]US/i.test(v.lang); }) || en[0] || null;
   }
 
+  /* ---------- 按警官性别挑声源(男警官 -> 男声,女警官 -> 女声) ---------- */
+  /* 各平台语音包命名不统一:先看名字里的 female/male/女/男,再看常见声源名 */
+  const FEMALE_NAMES = /female|woman|女|zira|aria|jenny|michelle|\bana\b|sara|sarah|nancy|emma|linda|samantha|victoria|karen|moira|tessa|fiona|serena|kate|allison|ava|susan|hazel|heera|catherine|sonia|libby|natasha|clara|martha|shelley|sandy|flo|grandma|nicky|veena|swara|neerja|kalpana|amelie|audrey|denise|eloise|julie|lea\b|celine|jacqueline|manon|chantal|gabrielle|marie|vivienne|google us english/i;
+  const MALE_NAMES = /male|man\b|男|david|mark|guy|ryan|christopher|eric|roger|steffan|thomas|alex\b|daniel|fred|tom\b|aaron|ralph|rishi|reed|rocko|eddy|grandpa|george|james|william|liam|brian|matthew|joey|justin|oliver|arthur|gordon|hemant|madhur|ravi|sean|malcolm|prabhat|jamie|lee\b/i;
+
+  function voiceGender(v) {
+    const n = String((v && v.name) || '').toLowerCase();
+    if (!n) return '';
+    if (FEMALE_NAMES.test(n)) return 'female'; // 注意:female 里含 male,必须先判女声
+    if (MALE_NAMES.test(n)) return 'male';
+    return '';
+  }
+
+  function pickVoiceFor(persona) {
+    const en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+    // 设置里手选的声源:性别相符(或无法判断性别)时优先
+    const uri = Store.settings && Store.settings.voiceURI;
+    if (uri) {
+      const hit = en.find(function (v) { return v.voiceURI === uri; });
+      if (hit) {
+        const g = voiceGender(hit);
+        if (!g || g === persona) return { voice: hit, matched: true };
+      }
+    }
+    const same = en.filter(function (v) { return voiceGender(v) === persona; });
+    if (same.length) {
+      const score = function (v) {
+        const l = String(v.lang || '').toLowerCase().replace('_', '-');
+        let s = 0;
+        if (l === 'en-us') s += 4;
+        else if (l === 'en-gb') s += 3;
+        else if (/^en/.test(l)) s += 2;
+        if (v.localService) s += 1; // 本地声源不依赖网络,更稳
+        if (/natural|online|neural/i.test(String(v.name || ''))) s += 1;
+        return s;
+      };
+      same.sort(function (a, b) { return score(b) - score(a); });
+      return { voice: same[0], matched: true };
+    }
+    // 找不到对应性别的声源:用默认英语声源,并在音高上近似
+    return { voice: pickVoice(), matched: false };
+  }
+
   /* ---------- 朗读 ---------- */
   function speak(text, opts) {
     if (!available || !text) return null;
@@ -38,11 +83,22 @@ window.Speech = (function () {
     try {
       speechSynthesis.cancel(); // 防排队堆叠
       const u = new SpeechSynthesisUtterance(text);
-      const v = pickVoice();
+      const persona = (opts.persona === 'male' || opts.persona === 'female') ? opts.persona : '';
+      let v = null, matched = true;
+      if (persona) {
+        const sel = pickVoiceFor(persona);
+        v = sel.voice;
+        matched = sel.matched;
+      } else {
+        v = pickVoice();
+      }
       if (v) u.voice = v;
       u.lang = v ? v.lang : 'en-US';
       u.rate = opts.rate || Store.settings.rate || 0.9;
-      u.pitch = opts.pitch || 1;
+      if (opts.pitch) u.pitch = opts.pitch;
+      else if (persona === 'male') u.pitch = matched ? 0.92 : 0.7;
+      else if (persona === 'female') u.pitch = matched ? 1.06 : 1.28;
+      else u.pitch = 1;
       if (typeof opts.onstart === 'function') u.onstart = opts.onstart;
       if (typeof opts.onboundary === 'function') u.onboundary = opts.onboundary;
       if (typeof opts.onend === 'function') u.onend = opts.onend;
@@ -147,6 +203,8 @@ window.Speech = (function () {
     stopListening: stopListening,
     sttAvailable: sttAvailable,
     voices: function () { return voices; },
-    available: function () { return available; }
+    available: function () { return available; },
+    voiceGender: voiceGender,
+    pickVoiceFor: pickVoiceFor
   };
 })();

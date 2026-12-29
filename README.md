@@ -42,6 +42,7 @@
 ## 语音说明
 
 - 朗读(警官问话 / 示范回答)用浏览器自带的英语语音包,可以离线发声。
+- 警官问话按警官性别自动选声源:男警官用男声、女警官用女声(按语音包名字识别,如 David/Zira、Google UK English Male/Female、Samantha/Daniel);系统里找不到对应性别的声源时,退回默认英语声源并调整音高近似。设置里手选的声源在性别相符时优先。
 - 语音识别用浏览器 `SpeechRecognition`,Chrome / Edge 支持最好,需要联网并允许麦克风。建议通过 `https://`(GitHub Pages)或 `http://localhost` 打开;直接双击 `file://` 时部分浏览器会拒绝麦克风或无法联网识别,页面会提示,直接在文本框输入英文照样能玩。
 - 语音转写的文字只保存在本机进度与当前审讯里,本项目没有服务器。
 
@@ -88,6 +89,7 @@ tools/
   test-cases.js     判分与案件回归(node tools/test-cases.js)
   test-merge.js     云同步合并规则单测(node tools/test-merge.js)
   test-officer.js   警官场景控制器单测(node tools/test-officer.js)
+  test-voices.js    警官性别 → 男声 / 女声声源选择单测(node tools/test-voices.js)
   officer-preview.html  警官场景预览页(开发预览,不链接在游戏里)
   supabase-setup.sql
 部署指南.md          云同步 + GitHub Pages + 语音说明
@@ -108,4 +110,5 @@ tools/
   - `node tools/check.js`:字段、格式、16 词、focus 覆盖、自述标记、短语实词数等;
   - `node tools/test-cases.js`:每案示范回答应能洗清、只答一个要点应落在证据不足、乱答应被逮捕;
   - `node tools/test-merge.js`:云同步合并规则。
+  - `node tools/test-voices.js`:警官性别 → 男声 / 女声的声源选择与兜底。
 - 以后接 AI:实现带 `nextQuestion` / `assessAnswer` 的 provider,调用 `CaseEngine.setProvider(provider)`;`goal / facts / flags` 就是给模型用的评分细则。

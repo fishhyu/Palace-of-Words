@@ -30,7 +30,7 @@ window.VIEWS.settings = {
       '<div class="set-row"><div class="sr-label"><b>朗读语速</b><span>当前 ' + st.rate.toFixed(1) + 'x</span></div>' +
       '<input type="range" id="set-rate" min="0.6" max="1.3" step="0.1" value="' + st.rate + '"></div>' +
 
-      '<div class="set-row"><div class="sr-label"><b>发音声源</b><span>选择英语语音包</span></div>' +
+      '<div class="set-row"><div class="sr-label"><b>发音声源</b><span>警官按性别自动选男声 / 女声;这里选中的声源在性别相符时优先</span></div>' +
       '<select id="set-voice">' + voiceOpts + '</select></div>' +
 
       '<div class="set-row"><div class="sr-label"><b>复习选择题方向</b><span>复习时四选一看什么选什么</span></div>' +
