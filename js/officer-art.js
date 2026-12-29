@@ -39,14 +39,10 @@ window.OfficerArt = (function () {
       s('neck', 0, 0, 0, 1, neck) +
       s('hand', 0, 0, 1, 0, [[0, skin[1]], [1, skin[2]]]) +
       s('hair', 0, 0, 1, 1, [[0, hairA], [1, hairB]]) +
-      /* 男警:藏青衬衫 / 领带 / 蓝灰西装袖 */
+      /* 两位警官同款制服:藏青衬衫 / 酒红领带 / 同色袖子 */
       s('shirt', 0, 0, 1, 0, [[0, '#354a63'], [.5, '#243447'], [1, '#131d29']]) +
       s('sleeve', 0, 0, 1, 1, [[0, '#31455e'], [1, '#101823']]) +
       s('tie', 0, 0, 1, 0, [[0, '#873049'], [.5, '#6a2337'], [1, '#3f1320']]) +
-      /* 女警:酒红西装 / 米色衬衫 */
-      s('blazer', 0, 0, 1, 1, [[0, '#8a3550'], [.5, '#66243a'], [1, '#3a1421']]) +
-      s('sleeve-f', 0, 0, 1, 1, [[0, '#7a2d46'], [1, '#33111e']]) +
-      s('blouse', 0, 0, 1, 1, [[0, '#f4e9d2'], [1, '#cbb894']]) +
       /* 房间与道具 */
       s('paper', 0, 0, 1, 1, [[0, '#f7ecd4'], [1, '#d6c19d']]) +
       s('paper2', 0, 0, 1, 1, [[0, '#f2e5cb'], [1, '#cdb691']]) +
@@ -219,7 +215,7 @@ window.OfficerArt = (function () {
     '</g>';
   }
 
-  /* ---------- 女警:披肩长发、细肩、酒红西装 + 米色衬衫、细眉大眼红唇 ---------- */
+  /* ---------- 女警:齐下巴短发 + 斜刘海、细眉大眼红唇、与男警同款制服(肩窄一点) ---------- */
   function personFemale(u) {
     return '<g class="off-person">' +
       '<g class="off-breathe">' +
@@ -233,25 +229,25 @@ window.OfficerArt = (function () {
         /* 细脖子 */
         '<path d="M380 166 L380 216 C 388 224 412 224 420 216 L420 166 Z" fill="url(#' + u + '-neck)"/>' +
         '<ellipse cx="400" cy="192" rx="22" ry="8" fill="#5a3628" opacity=".38"/>' +
-        /* 酒红西装(窄肩) */
-        '<path d="M400 214 C 372 214 344 226 322 244 C 310 256 304 274 300 304 L 500 304 C 496 274 490 256 478 244 C 456 226 428 214 400 214 Z" fill="url(#' + u + '-blazer)"/>' +
-        '<path d="M324 244 C 346 228 372 218 396 215" fill="none" stroke="#ffc98c" stroke-width="3" opacity=".36" stroke-linecap="round"/>' +
-        /* 米色衬衫领口 */
-        '<path d="M400 214 C 385 214 373 222 368 236 C 381 237 392 241 400 250 C 408 241 419 237 432 236 C 427 222 415 214 400 214 Z" fill="url(#' + u + '-blouse)"/>' +
-        '<path d="M400 214 L 400 250" stroke="#a8957a" stroke-width="1.4" opacity=".6"/>' +
-        /* 西装翻领(亮一档的酒红) + 门襟 + 纽扣 */
-        '<path d="M362 206 L 385 238 L 400 252 L 398 228 L 383 204 Z" fill="#9a3d5c"/>' +
-        '<path d="M438 206 L 415 238 L 400 252 L 402 228 L 417 204 Z" fill="#83314b"/>' +
-        '<path d="M363 207 L 386 238" fill="none" stroke="#c06a88" stroke-width="1.4" opacity=".5"/>' +
-        '<path d="M400 252 L 400 304" stroke="#1f0a12" stroke-width="2" opacity=".55"/>' +
-        '<circle cx="400" cy="268" r="2.2" fill="#e0b466"/><circle cx="400" cy="286" r="2.2" fill="#e0b466"/>' +
-        /* 翻领上的金针 */
-        '<circle cx="381" cy="233" r="2.8" fill="url(#' + u + '-brass)"/>' +
+        /* 与男警同款制服:藏青衬衫(肩窄一点) + 领子 + 酒红领带 + 肩章 + 金徽章 */
+        '<path d="M400 212 C 368 212 334 224 312 244 C 296 258 288 276 284 304 L 516 304 C 512 276 504 258 488 244 C 466 224 432 212 400 212 Z" fill="url(#' + u + '-shirt)"/>' +
+        '<path d="M314 244 C 336 228 366 217 392 213" fill="none" stroke="#ffc98c" stroke-width="3" opacity=".38" stroke-linecap="round"/>' +
+        /* 肩章 */
+        '<path d="M316 244 L 350 229 L 358 237 L 324 252 Z" fill="#2b3c53" stroke="#c9a35a" stroke-width="1.2" opacity=".9"/>' +
+        '<path d="M484 244 L 450 229 L 442 237 L 478 252 Z" fill="#22303f" stroke="#c9a35a" stroke-width="1.2" opacity=".8"/>' +
+        '<path d="M326 241 L 330 247 M334 237 L 338 243 M472 239 L 468 245" fill="none" stroke="#e0b466" stroke-width="1.6" opacity=".85"/>' +
+        /* 领子 */
+        '<path d="M366 207 L 400 238 L 383 247 L 349 219 Z" fill="#3e526f"/>' +
+        '<path d="M434 207 L 400 238 L 417 247 L 451 219 Z" fill="#33465f"/>' +
+        /* 领带 */
+        '<path d="M389 227 L 411 227 L 407 244 L 393 244 Z" fill="#6a2337"/>' +
+        '<path d="M393 244 L 407 244 L 417 272 L 400 304 L 383 272 Z" fill="url(#' + u + '-tie)"/>' +
+        '<path d="M395 247 L 397 268" fill="none" stroke="#a34a63" stroke-width="2" opacity=".65"/>' +
         /* 金徽章 */
         '<g class="off-badge">' +
-          '<path d="M458 236 L 470 241 L 470 253 C 470 261 464 266 458 268 C 452 266 446 261 446 253 L 446 241 Z" fill="url(#' + u + '-brass)" stroke="#7a5a1f" stroke-width="1"/>' +
-          '<circle cx="458" cy="251" r="4" fill="#5d1f31" opacity=".85"/>' +
-          '<circle cx="458" cy="251" r="1.5" fill="#f3d38a"/>' +
+          '<path d="M466 234 L 478 239 L 478 251 C 478 259 472 264 466 266 C 460 264 454 259 454 251 L 454 239 Z" fill="url(#' + u + '-brass)" stroke="#7a5a1f" stroke-width="1"/>' +
+          '<circle cx="466" cy="249" r="4.2" fill="#5d1f31" opacity=".85"/>' +
+          '<circle cx="466" cy="249" r="1.6" fill="#f3d38a"/>' +
         '</g>' +
         /* 头 */
         '<g class="off-head">' +
@@ -377,8 +373,8 @@ window.OfficerArt = (function () {
 
   /* ---------- 搭在桌上的手臂(在桌子之后,压在桌面上) ---------- */
   function arm(u, female) {
-    const sleeve = 'url(#' + u + (female ? '-sleeve-f' : '-sleeve') + ')';
-    const cuff = female ? '#e3d5bc' : '#b9c4d2';
+    const sleeve = 'url(#' + u + '-sleeve)';
+    const cuff = '#b9c4d2';
     /* 男警肩更宽、手臂起点更靠外;女警窄肩,手臂起点靠里 */
     const armPath = female
       ? 'M322 246 C 296 256 272 272 262 290 C 256 299 262 307 274 308 L 326 308 C 330 300 330 292 326 287 C 310 286 300 270 310 250 Z'
