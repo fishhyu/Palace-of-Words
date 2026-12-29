@@ -15,6 +15,10 @@
   let answerManual = false;
   let accountZh = false;
   let micErr = '';
+  let speakSeq = 0;         // 朗读状态令牌:旧朗读的回调不会影响新画面
+  let speakTimer = null;    // 朗读动画的兜底计时(onend 不来时回待机)
+  let micPending = false;   // 已按麦克风、还在等识别启动 / 授权
+  let micWatch = null;      // 麦克风启动看门狗
 
   const OUTCOME_META = {
     cleared: { stamp: '摆脱嫌疑', title: '你洗清了嫌疑' },
@@ -36,6 +40,31 @@
       try { Speech.stop(); } catch (e2) { /* 忽略 */ }
     }
     listening = false;
+    micPending = false;
+    clearMicWatch();
+    resetSpeakingUI();
+    if (window.Officer) { try { Officer.cleanup(); } catch (e3) { /* 忽略 */ } }
+  }
+
+  /* ---------- 警官场景:状态辅助 ---------- */
+  function officerOn() { return !!(window.Officer && typeof window.Officer.markup === 'function'); }
+
+  function clearMicWatch() {
+    if (micWatch) { clearTimeout(micWatch); micWatch = null; }
+  }
+
+  /* 复位"警官正在朗读"的视觉状态:作废旧回调 + 清兜底计时 + 回待机 */
+  function resetSpeakingUI() {
+    speakSeq++;
+    if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+    if (window.Officer) { try { Officer.setState('idle'); } catch (e) { /* 忽略 */ } }
+  }
+
+  /* 把刚渲染进 #view-cases 的场景挂到 Officer 控制器上(反馈/判决的一次性反应从这里开始) */
+  function attachOfficer() {
+    if (!officerOn()) return;
+    const scene = el().querySelector('[data-officer-scene]');
+    if (scene) { try { Officer.attach(scene); } catch (e) { /* 忽略 */ } }
   }
 
   function shortMean(mean) {
@@ -294,8 +323,19 @@
       '</div>';
   }
 
-  function questionCardHtml(q, revealed) {
-    return '<div class="case-question-card frame' + (revealed ? ' show-text' : '') + '"' + (revealed ? ' data-revealed="1"' : '') + '>' +
+  function questionCardHtml(q, revealed, opts) {
+    opts = opts || {};
+    let scene = '';
+    if (officerOn()) {
+      scene = Officer.markup({
+        persona: opts.caseDef ? Officer.personaFor(opts.caseDef) : 'male',
+        variant: opts.variant || 'question',
+        mood: opts.mood || 'neutral',
+        react: opts.react || ''
+      });
+    }
+    return '<div class="case-question-card frame' + (scene ? ' has-scene' : '') + (revealed ? ' show-text' : '') + '"' + (revealed ? ' data-revealed="1"' : '') + '>' +
+      scene +
       '<div class="case-officer-row"><span class="case-officer-badge">警官</span>' +
       '<div class="case-q-actions">' +
       '<button type="button" class="btn ghost case-play-slow">慢速</button>' +
@@ -326,9 +366,38 @@
   }
 
   function playQuestion(slow) {
-    if (!currentQ || !currentQ.text) return;
+    if (!currentQ || !currentQ.text) return null;
     const base = Store.settings.rate || 0.9;
-    Speech.speak(currentQ.text, { rate: slow ? Math.max(0.55, base - 0.22) : base, pitch: 0.85 });
+    const rate = slow ? Math.max(0.55, base - 0.22) : base;
+    resetSpeakingUI();
+    if (!window.Speech) return null;
+    const seq = askSeq;
+    const token = speakSeq;
+    const words = String(currentQ.text).trim().split(/\s+/).length;
+    return Speech.speak(currentQ.text, {
+      rate: rate,
+      pitch: 0.85,
+      onstart: function () {
+        if (seq !== askSeq || token !== speakSeq) return;
+        if (window.Officer) Officer.setState('speaking');
+        // 仅视觉的兜底:个别浏览器 onend 不来时,按词数估算时长后自己回到待机
+        const est = Math.max(2500, Math.min(30000, (words / Math.max(0.5, rate)) * 420 + 1500));
+        if (speakTimer) clearTimeout(speakTimer);
+        speakTimer = setTimeout(function () {
+          if (seq !== askSeq || token !== speakSeq) return;
+          speakTimer = null;
+          if (window.Officer) Officer.setState('idle');
+        }, est);
+      },
+      onend: function () {
+        if (seq !== askSeq || token !== speakSeq) return;
+        resetSpeakingUI();
+      },
+      onerror: function () {
+        if (seq !== askSeq || token !== speakSeq) return;
+        resetSpeakingUI();
+      }
+    });
   }
 
   function askExit() {
@@ -388,7 +457,7 @@
     currentQ = q;
     renderQuestion(run, q);
     setTimeout(function () {
-      if (seq === askSeq && screen === 'session' && currentRun === run) playQuestion(false);
+      if (seq === askSeq && screen === 'session' && currentRun === run && !listening && !micPending && !answerManual) playQuestion(false);
     }, 300);
   }
 
@@ -428,7 +497,8 @@
 
     el().innerHTML = topHtml(run) + suspicionHtml(run.suspicion) +
       '<div class="case-stage">' +
-      questionCardHtml(q, false) +
+      questionCardHtml(q, false, { caseDef: c, variant: 'question' }) +
+      micRowHtml() +
       '<div class="case-words-row"><div class="case-words-label">' + UI.icon('target') + ' 本轮争取用上这些词</div>' +
       '<div class="case-word-chips">' + focusHtml + '</div></div>' +
       '<div class="case-hint-row"><button type="button" class="btn ghost case-hint-btn">' + UI.icon('info') + ' 回答提示(中文要点)</button></div>' +
@@ -437,10 +507,10 @@
       '<div class="case-answer-label"><span>你的回答(英语)</span><span>语音转写后可修改文字</span></div>' +
       '<textarea id="case-answer" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="点下方麦克风说英语,或直接在这里输入…"></textarea>' +
       '</div>' +
-      micRowHtml() +
       '<div class="case-submit-row"><button type="button" class="btn primary big case-submit" id="case-submit" disabled>' + UI.icon('check') + ' 提交口供</button></div>' +
       '</div>';
 
+    attachOfficer();
     bindTop(run);
     bindQuestion(run, round);
     applySubtitle();
@@ -456,15 +526,24 @@
     function setListenUI(on) {
       listening = on;
       const mic = el().querySelector('#case-mic');
-      if (!mic) return;
-      mic.classList.toggle('listening', on);
-      mic.setAttribute('aria-label', on ? '结束语音输入' : '开始语音输入');
+      if (mic) {
+        mic.classList.toggle('listening', on);
+        mic.setAttribute('aria-label', on ? '结束语音输入' : '开始语音输入');
+      }
       const title = el().querySelector('#case-mic-title');
       if (title) title.textContent = on ? '正在听… 说完再点一下结束' : '点一下,开口说英语';
+      if (window.Officer) Officer.setState(on ? 'listening' : 'idle');
     }
     function setMsg(text) {
       const m = el().querySelector('#case-mic-msg');
       if (m) m.textContent = text;
+    }
+    function stopListeningUI(msg) {
+      micPending = false;
+      clearMicWatch();
+      try { Speech.stopListening(); } catch (e) { /* 忽略 */ }
+      setListenUI(false);
+      if (msg) setMsg(msg);
     }
 
     ta.addEventListener('input', function () { answerManual = true; sync(); });
@@ -474,8 +553,13 @@
     sync();
 
     hintBtn.onclick = function () { hint.classList.toggle('open'); };
-    el().querySelector('.case-play').onclick = function () { playQuestion(false); };
-    el().querySelector('.case-play-slow').onclick = function () { playQuestion(true); };
+
+    function replayQuestion(slow) {
+      if (listening || micPending) stopListeningUI(''); // 重听前先停识别,别把问题录进去
+      playQuestion(slow);
+    }
+    el().querySelector('.case-play').onclick = function () { replayQuestion(false); };
+    el().querySelector('.case-play-slow').onclick = function () { replayQuestion(true); };
 
     const mic = el().querySelector('#case-mic');
     const retype = el().querySelector('#case-retype');
@@ -483,15 +567,29 @@
     function startListening(clearFirst) {
       if (!Speech.sttAvailable()) return;
       Speech.stop(); // 别把警官的声音录进去
+      resetSpeakingUI();
+      clearMicWatch();
       if (clearFirst) { ta.value = ''; answerManual = false; sync(); }
       answerManual = false;
       micErr = '';
       const seq = askSeq;
+      micPending = true;
       setMsg('正在请求麦克风…');
+      // 看门狗:授权弹窗一直没人处理时复位,避免卡在"倾听"状态
+      micWatch = setTimeout(function () {
+        micWatch = null;
+        if (seq !== askSeq || !micPending) return;
+        micPending = false;
+        try { Speech.stopListening(); } catch (e) { /* 忽略 */ }
+        setListenUI(false);
+        setMsg('麦克风一直没有响应。可以再点一次麦克风重试,或直接输入英文。');
+      }, 10000);
       const ok = Speech.listen({
         lang: 'en-US',
         onStart: function () {
           if (seq !== askSeq) return;
+          micPending = false;
+          clearMicWatch();
           setListenUI(true);
           setMsg('正在听… 说完再点一下结束。');
         },
@@ -501,10 +599,16 @@
         },
         onError: function (code) {
           if (seq !== askSeq) return;
+          micPending = false;
+          clearMicWatch();
           micErr = micErrorText(code);
+          setListenUI(false);
+          setMsg(micErr);
         },
         onEnd: function (text) {
           if (seq !== askSeq) return;
+          micPending = false;
+          clearMicWatch();
           setListenUI(false);
           if (micErr) { setMsg(micErr); return; }
           if (!answerManual && text) { ta.value = text; sync(); }
@@ -512,15 +616,14 @@
           else setMsg('识别完成,可以修改文字后再提交。');
         }
       });
-      if (!ok) { setListenUI(false); setMsg(micErrorText('start-failed')); }
+      if (!ok) { micPending = false; clearMicWatch(); setListenUI(false); setMsg(micErrorText('start-failed')); }
+      else if (window.Officer) Officer.setState('listening'); // 一按下就推近、进入倾听态
     }
 
     if (mic && Speech.sttAvailable()) {
       mic.onclick = function () {
-        if (listening) {
-          Speech.stopListening();
-          setListenUI(false);
-          setMsg('已停止录音,可以修改文字后再提交。');
+        if (listening || micPending) {
+          stopListeningUI('已停止录音,可以修改文字后再提交。');
         } else {
           startListening(false);
         }
@@ -534,7 +637,8 @@
       if (submit.dataset.busy === '1') return;
       const text = ta.value.trim();
       if (!text) { UI.toast('先说点什么,或输入你的回答'); return; }
-      if (listening) { Speech.stopListening(); setListenUI(false); }
+      if (listening || micPending) stopListeningUI('');
+      resetSpeakingUI();
       Speech.stop();
       submit.dataset.busy = '1';
       submit.disabled = true;
@@ -586,9 +690,11 @@
     const dCls = d < 0 ? 'down' : (d > 0 ? 'up' : 'flat');
     const dTxt = d < 0 ? (d + ' 嫌疑下降') : (d > 0 ? ('+' + d + ' 嫌疑上升') : '嫌疑不变');
 
+    const cue = (officerOn() && Officer.feedbackCue) ? Officer.feedbackCue(entry) : { mood: 'neutral', react: '' };
+
     el().innerHTML = topHtml(run) + suspicionHtml(run.suspicion) +
       '<div class="case-stage">' +
-      questionCardHtml(q, true) +
+      questionCardHtml(q, true, { caseDef: c, variant: 'feedback', mood: cue.mood, react: cue.react }) +
       '<div class="case-delta-row"><span class="case-delta ' + dCls + '">' + dTxt + '</span>' +
       '<span class="case-delta-note">当前嫌疑值 ' + run.suspicion + ' / 100' +
       (entry.calculatedDelta !== entry.delta ? '(已到边界)' : '') + '</span></div>' +
@@ -613,10 +719,12 @@
       (last ? '查看判决' : '下一轮') + UI.icon('arrow-right') + '</button></div>' +
       '</div>';
 
+    attachOfficer();
     bindTop(run);
     el().querySelector('.case-play').onclick = function () { playQuestion(false); };
     el().querySelector('.case-play-slow').onclick = function () { playQuestion(true); };
     el().querySelector('.case-play-model').onclick = function () {
+      resetSpeakingUI(); // 示范不是警官的台词:保持待机
       Speech.speak(round.model, { rate: Store.settings.rate || 0.9 });
     };
     const nextBtn = el().querySelector('#case-next');
@@ -660,8 +768,15 @@
     const okWords = c.targetWords.filter(function (id) { return okSet[id]; });
     const todo = c.targetWords.filter(function (id) { return !okSet[id]; });
 
+    let verdictScene = '';
+    if (officerOn()) {
+      const vc = Officer.verdictCue ? Officer.verdictCue(summary.outcome) : { mood: 'neutral', react: '' };
+      verdictScene = Officer.markup({ persona: Officer.personaFor(c), variant: 'verdict', mood: vc.mood, react: vc.react });
+    }
+
     el().innerHTML =
       '<div class="case-verdict frame">' +
+      verdictScene +
       '<div class="case-brief-no">' + esc(c.no) + ' · 审讯结束</div>' +
       '<div class="case-verdict-stamp ' + summary.outcome + '">' + meta.stamp + '</div>' +
       '<h1 class="case-verdict-title">' + meta.title + '</h1>' +
@@ -686,6 +801,7 @@
       '<button type="button" class="btn big" id="case-hub">返回大厅</button>' +
       '</div>';
 
+    attachOfficer();
     el().querySelector('#case-hub').onclick = renderHub;
     el().querySelector('#case-again').onclick = function () {
       const id = CaseEngine.ensureCurrent();

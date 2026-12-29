@@ -22,29 +22,38 @@
 .off-desk-items { transform-origin: 50% 100%; }
 
 /* ---------- 嘴型:默认只显示中性闭嘴 ---------- */
-.off-mouth-smile, .off-mouth-frown, .off-mouth-open { opacity: 0; }
+.off-mouth-smile, .off-mouth-frown, .off-mouth-smirk, .off-mouth-open { opacity: 0; }
 .off-mouth-closed, .off-mouth-open { transition: opacity .16s ease; }
+.off-crease, .off-smile-lines { opacity: 0; transition: opacity .18s ease; }
 
-/* ---------- 表情差分(data-mood,全部为静态,不依赖动画) ---------- */
+/* ---------- 表情差分(data-mood,全部为静态,不依赖动画;差别刻意做大) ---------- */
 .off-scene[data-mood="pleased"] .off-mouth-neutral,
 .off-scene[data-mood="stern"] .off-mouth-neutral,
 .off-scene[data-mood="doubtful"] .off-mouth-neutral { opacity: 0; }
 .off-scene[data-mood="pleased"] .off-mouth-smile { opacity: 1; }
-.off-scene[data-mood="stern"] .off-mouth-frown,
-.off-scene[data-mood="doubtful"] .off-mouth-frown { opacity: 1; }
+.off-scene[data-mood="stern"] .off-mouth-frown { opacity: 1; }
+.off-scene[data-mood="doubtful"] .off-mouth-smirk { opacity: 1; }
 
-.off-scene[data-mood="pleased"] .off-brow-l { transform: translateY(-1.5px) rotate(-2deg); }
-.off-scene[data-mood="pleased"] .off-brow-r { transform: translateY(-1.5px) rotate(2deg); }
-.off-scene[data-mood="pleased"] .off-eye { transform: scaleY(.9); }
+/* 满意:眉毛明显抬高、大笑容、眯眼笑、笑纹、头微歪 */
+.off-scene[data-mood="pleased"] .off-brow-l { transform: translateY(-4px) rotate(-5deg); }
+.off-scene[data-mood="pleased"] .off-brow-r { transform: translateY(-4px) rotate(5deg); }
+.off-scene[data-mood="pleased"] .off-eye { transform: scaleY(.72); }
+.off-scene[data-mood="pleased"] .off-head { transform: rotate(2.2deg); }
+.off-scene[data-mood="pleased"] .off-smile-lines { opacity: .9; }
 
-.off-scene[data-mood="stern"] .off-brow-l { transform: translateY(1.5px) rotate(13deg); }
-.off-scene[data-mood="stern"] .off-brow-r { transform: translateY(1.5px) rotate(-13deg); }
-.off-scene[data-mood="stern"] .off-eye { transform: scaleY(.84); }
+/* 严肃:眉毛大幅下压内收、眯眼、川字纹、下撇嘴 */
+.off-scene[data-mood="stern"] .off-brow-l { transform: translate(2.5px, 3px) rotate(20deg); }
+.off-scene[data-mood="stern"] .off-brow-r { transform: translate(-2.5px, 3px) rotate(-20deg); }
+.off-scene[data-mood="stern"] .off-eye { transform: scaleY(.66); }
+.off-scene[data-mood="stern"] .off-crease { opacity: .95; }
 
-.off-scene[data-mood="doubtful"] .off-brow-l { transform: translateY(1px) rotate(4deg); }
-.off-scene[data-mood="doubtful"] .off-brow-r { transform: translateY(-4px) rotate(-6deg); }
-.off-scene[data-mood="doubtful"] .off-eye-r { transform: scaleY(.8); }
-.off-scene[data-mood="doubtful"] .off-head { transform: rotate(-2deg); }
+/* 怀疑:单边挑眉很高、另一条眉下压、一只眼眯起、歪嘴、歪头 */
+.off-scene[data-mood="doubtful"] .off-brow-l { transform: translate(1px, 3px) rotate(10deg); }
+.off-scene[data-mood="doubtful"] .off-brow-r { transform: translateY(-8px) rotate(-10deg); }
+.off-scene[data-mood="doubtful"] .off-eye-l { transform: scaleY(1.06); }
+.off-scene[data-mood="doubtful"] .off-eye-r { transform: scaleY(.55); }
+.off-scene[data-mood="doubtful"] .off-head { transform: rotate(-3.5deg); }
+.off-scene[data-mood="doubtful"] .off-crease { opacity: .6; }
 
 /* ---------- 说话(data-state="speaking") ---------- */
 .off-scene[data-state="speaking"] .off-mouth-closed { opacity: 0; }
@@ -71,10 +80,11 @@
   animation: off-talk-head 1.9s ease-in-out infinite;
 }
 
-/* ---------- 倾听(data-state="listening"):人前倾、专注眉、录音笔红灯 ---------- */
+/* ---------- 倾听(data-state="listening"):人前倾、挑眉专注、眼睛睁大、录音笔红灯 ---------- */
 .off-scene[data-state="listening"] .off-person { transform: translateY(7px) scale(1.015); }
-.off-scene[data-state="listening"] .off-brow-l { transform: translateY(-2px) rotate(-3deg); }
-.off-scene[data-state="listening"] .off-brow-r { transform: translateY(-2px) rotate(3deg); }
+.off-scene[data-state="listening"] .off-brow-l { transform: translateY(-3.5px) rotate(-4deg); }
+.off-scene[data-state="listening"] .off-brow-r { transform: translateY(-3.5px) rotate(4deg); }
+.off-scene[data-state="listening"] .off-eye { transform: scaleY(1.08); }
 
 @keyframes off-rec-pulse { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
 .off-rec-dot { opacity: .3; }
@@ -98,24 +108,24 @@
 /* ---------- 一次性反应(data-react) ---------- */
 @keyframes off-nod {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  25% { transform: translateY(5px) rotate(1deg); }
-  50% { transform: translateY(-1px) rotate(-.5deg); }
-  72% { transform: translateY(4px) rotate(.8deg); }
+  25% { transform: translateY(7px) rotate(1.5deg); }
+  50% { transform: translateY(-2px) rotate(-.8deg); }
+  72% { transform: translateY(5.5px) rotate(1.2deg); }
 }
 .off-scene[data-react="nod"] .off-head { animation: off-nod .95s ease-in-out; }
 
 @keyframes off-head-shake {
   0%, 100% { transform: rotate(0deg); }
-  18% { transform: rotate(-3.2deg); }
-  40% { transform: rotate(3deg); }
-  62% { transform: rotate(-2.4deg); }
-  82% { transform: rotate(1.6deg); }
+  18% { transform: rotate(-4.6deg); }
+  40% { transform: rotate(4.4deg); }
+  62% { transform: rotate(-3.6deg); }
+  82% { transform: rotate(2.4deg); }
 }
 .off-scene[data-react="shake"] .off-head { animation: off-head-shake .9s ease-in-out; }
 
 @keyframes off-slam-hand {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  32% { transform: translateY(-15px) rotate(-3deg); }
+  32% { transform: translateY(-20px) rotate(-4deg); }
   48% { transform: translateY(2px) rotate(1deg); }
   62% { transform: translateY(-2px) rotate(0deg); }
 }

@@ -92,6 +92,9 @@ for (const c of C.all) {
   for (const k of ['title', 'titleEn', 'role', 'charge', 'hook', 'truth', 'place']) {
     if (c[k] && /["\\]/.test(c[k])) errMsg('[引号/反斜杠污染] case ' + c.id + '.' + k);
   }
+  /* 警官人选(可选):male / female,缺省时页面按 order 奇偶兜底 */
+  if (c.officer === undefined) console.warn('[缺少警官人选(可选,已按 order 兜底)] case ' + c.id);
+  else if (c.officer !== 'male' && c.officer !== 'female') errMsg('[警官人选不合法] case ' + c.id + ' -> ' + c.officer);
   if (!c.endings || !c.endings.cleared || !c.endings.inconclusive || !c.endings.arrested) {
     errMsg('[结局文案不全] case ' + c.id);
   }

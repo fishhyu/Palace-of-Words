@@ -43,6 +43,8 @@ window.Speech = (function () {
       u.lang = v ? v.lang : 'en-US';
       u.rate = opts.rate || Store.settings.rate || 0.9;
       u.pitch = opts.pitch || 1;
+      if (typeof opts.onstart === 'function') u.onstart = opts.onstart;
+      if (typeof opts.onboundary === 'function') u.onboundary = opts.onboundary;
       if (typeof opts.onend === 'function') u.onend = opts.onend;
       if (typeof opts.onerror === 'function') u.onerror = opts.onerror;
       speechSynthesis.speak(u);

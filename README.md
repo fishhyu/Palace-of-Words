@@ -63,12 +63,16 @@ css/
   layout.css        顶栏、导航、视图容器
   components.css    按钮、卡片、学习会话、弹窗等通用样式
   cases.css         案件大厅 / 简报 / 审讯室 / 判决样式
+  officer.css       警官场景外壳(相机推近 / 响应式高度)
+  officer-art.css   警官场景美术样式与动画(状态 / 表情 / 反应)
 js/
   data.js           词库注册表(VOCAB)
   case-data.js      案件注册表(CASES)
   store.js          localStorage、SRS、云同步合并规则
   cloud.js          Supabase 云同步(可选)
   speech.js         朗读 + 语音识别(SpeechRecognition)封装
+  officer-art.js    警官场景美术:内联 SVG 审讯室 + 男警 / 女警(纯矢量)
+  officer.js        警官场景控制器:说话 / 倾听 / 表情 / 反应状态(不含美术)
   ui.js             图标 / toast / 弹词卡 / 确认框
   session.js        复习会话引擎(卡片 / 四选一 / 拼写)
   case-engine.js    审讯状态机 / 要点匹配判分 / 本地 provider / AI 接口
@@ -78,14 +82,23 @@ js/
     settings.js     设置、备份、云同步
 data/
   words.js          96 个词条(6 案 × 16 词)
-  cases.js          6 起案件的口供、30 轮问话、要点、红线、示范回答、真相
+  cases.js          6 起案件的口供、30 轮问话、要点、红线、示范回答、真相(含每案警官人选 officer)
 tools/
   check.js          数据一致性检查(node tools/check.js)
   test-cases.js     判分与案件回归(node tools/test-cases.js)
   test-merge.js     云同步合并规则单测(node tools/test-merge.js)
+  test-officer.js   警官场景控制器单测(node tools/test-officer.js)
+  officer-preview.html  警官场景预览页(开发预览,不链接在游戏里)
   supabase-setup.sql
 部署指南.md          云同步 + GitHub Pages + 语音说明
 ```
+
+## 警官场景(美术与行为分层)
+
+- 审讯 / 反馈 / 判决页里,警官常驻坐在桌子对面;点麦克风时镜头推近、前倾进入「倾听」态;提交后按嫌疑升降做表情反应(满意 / 严肃 / 怀疑 + 点头 / 摇头 / 拍桌 / 叹气);判决页按结局反应。
+- 每案用哪位警官写在 `data/cases.js` 的 `officer: "male" | "female"`(缺省按 `order` 奇偶兜底)。
+- 美术全在 `js/officer-art.js` + `css/officer-art.css`(内联 SVG + CSS 动画,零外部素材);行为在 `js/officer.js` + `css/officer.css`。以后想换成 AI 立绘,只替换这两个美术文件、保持根属性 `data-state / data-mood / data-react / data-shot` 即可,不用动游戏逻辑。
+- 改美术后打开 `tools/officer-preview.html` 看各状态和各表情;保持 `tools/test-officer.js` 通过。
 
 ## 改词库 / 加案件
 

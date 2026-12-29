@@ -183,15 +183,19 @@ window.OfficerArt = (function () {
           '<path d="M404 123 C 406 133 408 142 405 148" fill="none" stroke="#9c6a4c" stroke-width="2.2" opacity=".5" stroke-linecap="round"/>' +
           '<path d="M398 122 L 398 145" stroke="#ffe4bf" stroke-width="2.2" opacity=".2" stroke-linecap="round"/>' +
           '<path d="M390 151 Q 397 158 404 155 Q 408 153 411 151" fill="none" stroke="#7c4c36" stroke-width="2.3" opacity=".65" stroke-linecap="round"/>' +
-          /* 嘴:三种静态 + 说话张口 */
+          /* 嘴:四种静态(中性 / 笑 / 皱眉 / 怀疑歪嘴) + 说话张口 */
           '<path class="off-mouth-closed off-mouth-neutral" d="M385 169 Q 400 172 415 169" fill="none" stroke="#6f4034" stroke-width="3" stroke-linecap="round"/>' +
-          '<path class="off-mouth-closed off-mouth-smile" d="M383 167 Q 400 179 417 167" fill="none" stroke="#6f4034" stroke-width="3.2" stroke-linecap="round"/>' +
-          '<path class="off-mouth-closed off-mouth-frown" d="M386 172 Q 400 165 414 172" fill="none" stroke="#6f4034" stroke-width="3" stroke-linecap="round"/>' +
-          '<path d="M391 177 Q 400 181 409 177" fill="none" stroke="#a06a55" stroke-width="2.2" opacity=".45" stroke-linecap="round"/>' +
+          '<path class="off-mouth-closed off-mouth-smile" d="M380 165 Q 400 183 420 165" fill="none" stroke="#6f4034" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<path class="off-mouth-closed off-mouth-frown" d="M384 174 Q 400 160 416 174" fill="none" stroke="#6f4034" stroke-width="3.3" stroke-linecap="round"/>' +
+          '<path class="off-mouth-closed off-mouth-smirk" d="M384 172 Q 400 168 414 169 Q 419 168 421 164" fill="none" stroke="#6f4034" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<path d="M391 178 Q 400 182 409 178" fill="none" stroke="#a06a55" stroke-width="2.2" opacity=".45" stroke-linecap="round"/>' +
+          /* 眉间川字纹(严肃/怀疑时显示) + 笑纹(满意时显示) */
+          '<g class="off-crease"><path d="M398 114 L 399 123 M402 114 L 401 123" fill="none" stroke="#7c4c36" stroke-width="1.8" stroke-linecap="round"/></g>' +
+          '<g class="off-smile-lines"><path d="M373 163 Q 370 158 372 154 M427 163 Q 430 158 428 154" fill="none" stroke="#8a583e" stroke-width="1.8" stroke-linecap="round"/></g>' +
           '<g class="off-mouth-open">' +
-            '<ellipse cx="400" cy="171" rx="10.5" ry="6.6" fill="#2a1210"/>' +
-            '<ellipse cx="400" cy="174.6" rx="6" ry="2.4" fill="#7a3a34"/>' +
-            '<path d="M391 168 Q 400 165 409 168" fill="none" stroke="#e9dcc5" stroke-width="1.8" opacity=".85"/>' +
+            '<ellipse cx="400" cy="171" rx="12.5" ry="8.4" fill="#2a1210"/>' +
+            '<ellipse cx="400" cy="175.4" rx="7" ry="2.8" fill="#7a3a34"/>' +
+            '<path d="M390 167.5 Q 400 164 410 167.5" fill="none" stroke="#e9dcc5" stroke-width="2" opacity=".85"/>' +
           '</g>' +
         '</g>' +
       '</g>' +
@@ -270,15 +274,18 @@ window.OfficerArt = (function () {
           '<path d="M403 124 C 405 133 406 141 404 147" fill="none" stroke="#9c6a4c" stroke-width="2" opacity=".42" stroke-linecap="round"/>' +
           '<path d="M398 123 L 398 144" stroke="#ffe4bf" stroke-width="2" opacity=".22" stroke-linecap="round"/>' +
           '<path d="M391 150 Q 397 156 403 154 Q 407 152 410 150" fill="none" stroke="#7c4c36" stroke-width="2.1" opacity=".58" stroke-linecap="round"/>' +
-          /* 嘴(唇色) */
+          /* 嘴(唇色):四种静态 + 说话张口 */
           '<path class="off-mouth-closed off-mouth-neutral" d="M386 168.5 Q 400 172 414 168.5" fill="none" stroke="#9c4f58" stroke-width="3.2" stroke-linecap="round"/>' +
-          '<path class="off-mouth-closed off-mouth-smile" d="M384 167 Q 400 179 416 167" fill="none" stroke="#9c4f58" stroke-width="3.4" stroke-linecap="round"/>' +
-          '<path class="off-mouth-closed off-mouth-frown" d="M387 171.5 Q 400 165.5 413 171.5" fill="none" stroke="#9c4f58" stroke-width="3.2" stroke-linecap="round"/>' +
-          '<path d="M392 177 Q 400 181 408 177" fill="none" stroke="#c98a8e" stroke-width="2.2" opacity=".5" stroke-linecap="round"/>' +
+          '<path class="off-mouth-closed off-mouth-smile" d="M381 165 Q 400 183 419 165" fill="none" stroke="#9c4f58" stroke-width="3.6" stroke-linecap="round"/>' +
+          '<path class="off-mouth-closed off-mouth-frown" d="M385 174 Q 400 161 415 174" fill="none" stroke="#9c4f58" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<path class="off-mouth-closed off-mouth-smirk" d="M385 172 Q 400 168 413 169 Q 418 168 420 164" fill="none" stroke="#9c4f58" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<path d="M392 178 Q 400 182 408 178" fill="none" stroke="#c98a8e" stroke-width="2.2" opacity=".5" stroke-linecap="round"/>' +
+          '<g class="off-crease"><path d="M398 114 L 399 123 M402 114 L 401 123" fill="none" stroke="#8a583e" stroke-width="1.7" stroke-linecap="round"/></g>' +
+          '<g class="off-smile-lines"><path d="M374 163 Q 371 158 373 154 M426 163 Q 429 158 427 154" fill="none" stroke="#9c6a58" stroke-width="1.7" stroke-linecap="round"/></g>' +
           '<g class="off-mouth-open">' +
-            '<ellipse cx="400" cy="171" rx="9.2" ry="6.4" fill="#34151a" stroke="#9c4f58" stroke-width="1.6"/>' +
-            '<ellipse cx="400" cy="174.4" rx="5.2" ry="2.2" fill="#7f3c42"/>' +
-            '<path d="M392 168.2 Q 400 165.6 408 168.2" fill="none" stroke="#e9dcc5" stroke-width="1.7" opacity=".85"/>' +
+            '<ellipse cx="400" cy="171" rx="11" ry="7.6" fill="#34151a" stroke="#9c4f58" stroke-width="1.8"/>' +
+            '<ellipse cx="400" cy="175" rx="6" ry="2.6" fill="#7f3c42"/>' +
+            '<path d="M391 168 Q 400 165 409 168" fill="none" stroke="#e9dcc5" stroke-width="1.9" opacity=".85"/>' +
           '</g>' +
         '</g>' +
       '</g>' +

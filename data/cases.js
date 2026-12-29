@@ -15,6 +15,7 @@ cases: [
   role:"夜班店员 陈米娅",
   charge:"收银机里少了 800 元。当晚只有你一个人值班,监控又刚好黑屏了十分钟。",
   hook:"你确实两天没合眼了。可你醒来时,储物柜里多了一个装满现金的信封。",
+  officer:"male",
   targetWords:["shift","clerk","register","shortage","footage","blackout","doze","locker","receipt","audit","borrow","repay","panic","accuse","alibi","evidence"],
   account:[
     { en:"My name is Mia Chen. I work the night [[shift]] at a 24-hour store. At 2 a.m. the [[register]] was short by 800 yuan. I was the only [[clerk]] on duty, and the key to the cash drawer was in my pocket.",
@@ -123,6 +124,7 @@ cases: [
   role:"合租室友 林妮娜",
   charge:"室友的金表从带锁的抽屉里不翼而飞。当晚只有你在家,而你已经欠了三个月房租。",
   hook:"你听见她房间里有动静,却锁上了自己的门。走廊里那个邻居,你连名字都不知道。",
+  officer:"female",
   targetWords:["flatmate","rent","landlord","spare","drawer","valuables","quarrel","apologize","lend","pawn","debt","deny","witness","neighbour","suspicious","confront"],
   account:[
     { en:"I am Nina Lin. I share a flat with two [[flatmate|flatmates]], Chloe and Mark. Life here is mostly quiet, except that I am three months behind on my [[rent]]. Our [[landlord]] has been calling me every day.",
@@ -231,6 +233,7 @@ cases: [
   role:"网约车司机 陈屿",
   charge:"女乘客从行驶中的车上跳下,头部受伤。她指控你故意偏航,并抓住她的手腕袭击她。",
   hook:"你确实伸手抓了她。可你是想拉她回来,还是想把她推下去?那一刻只有你知道——而你现在也不确定了。",
+  officer:"male",
   targetWords:["passenger","destination","route","detour","seatbelt","dashcam","brake","swerve","hazard","emergency","grab","injury","assault","complaint","fare","refund"],
   account:[
     { en:"I am Chen Yu. I drive for a ride-hailing app. Last night I picked up a [[passenger]] near the station. Her [[destination]] was a hotel across the river. The app showed a clear [[route]], but I took a short [[detour]] because the main road was blocked.",
@@ -339,6 +342,7 @@ cases: [
   role:"初级数据分析师 林哲",
   charge:"20 万客户的健康记录被泄露到网上。访问日志里,导出数据的账号属于你。",
   hook:"你确实把机密文件带回了家,也把密码借给了同事十分钟。可卖掉名单的人,真的是你吗?",
+  officer:"female",
   targetWords:["analyst","database","access","export","confidential","leak","phishing","password","breach","insider","log","suspend","negligence","colleague","deadline","blame"],
   account:[
     { en:"I am Lin Zhe, a junior [[analyst]] at a health insurance company. I had [[access]] to a [[database]] with two hundred thousand customer records. On Tuesday I used my [[password]] to [[export]] a [[confidential]] file to my home computer, because I wanted to finish before the [[deadline]].",
@@ -447,6 +451,7 @@ cases: [
   role:"画作修复师 沈岚",
   charge:"一幅价值数百万的名画被指是赝品。只有你有保险库钥匙,馆长说你在修复时把它调了包。",
   hook:"你确实在画上看到了不该有的荧光。可如果它送来时就是假的呢?",
+  officer:"male",
   targetWords:["gallery","canvas","restore","pigment","forgery","authenticate","insurance","frame","vault","expert","copy","signature","crack","ultraviolet","swap","genuine"],
   account:[
     { en:"I am Shen Lan, an art restorer. For six weeks I worked on a nineteenth-century painting in the [[gallery]]'s basement. The [[canvas]] was damaged, and the [[pigment]] had begun to [[crack]]. My job was to [[restore]] it, not to judge whether it was [[genuine]].",
@@ -555,6 +560,7 @@ cases: [
   role:"夜班护士 何静",
   charge:"病人死在夜里,药瓶标签与医嘱上的剂量对不上。当晚配药的只有你。",
   hook:"你连续工作了十二个小时。那两分钟里究竟发生了什么,你自己也不敢确定。",
+  officer:"female",
   targetWords:["nurse","ward","dosage","syringe","label","chart","fatigue","allergy","drip","record","prescription","pharmacy","supervisor","vial","confirm","handover"],
   account:[
     { en:"I am He Jing, a [[nurse]] on the night [[ward]]. At two in the morning a patient needed his usual [[dosage]] of heart medicine. I was finishing my twelfth hour without a break; the [[fatigue]] made my hands slow and my eyes blurry.",
